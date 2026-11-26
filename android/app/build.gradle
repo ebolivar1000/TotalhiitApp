@@ -16,18 +16,29 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:*.apk'
         }
     }
+    // Carga de credenciales de firma desde key.properties (excluido de Git)
+    def keystoreProps = new Properties()
+    def keystoreFile = rootProject.file('android/key.properties')
+    if (keystoreFile.exists()) {
+        keystoreProps.load(new java.io.FileInputStream(keystoreFile))
+    }
     signingConfigs {
         release {
-            if (project.hasProperty('TOTALHIIT_RELEASE_STORE_FILE')) {
+            if (keystoreProps['storeFile']) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            } else if (project.hasProperty('TOTALHIIT_RELEASE_STORE_FILE')) {
                 storeFile file(TOTALHIIT_RELEASE_STORE_FILE)
                 storePassword TOTALHIIT_RELEASE_STORE_PASSWORD
                 keyAlias TOTALHIIT_RELEASE_KEY_ALIAS
                 keyPassword TOTALHIIT_RELEASE_KEY_PASSWORD
-            } else if (System.getenv("KEYSTORE_PATH")) {
-                storeFile file(System.getenv("KEYSTORE_PATH"))
-                storePassword System.getenv("KEYSTORE_PASSWORD")
-                keyAlias System.getenv("KEY_ALIAS")
-                keyPassword System.getenv("KEY_PASSWORD")
+            } else if (System.getenv('KEYSTORE_PATH')) {
+                storeFile file(System.getenv('KEYSTORE_PATH'))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
             } else if (file('totalhiit-release.keystore').exists()) {
                 storeFile file('totalhiit-release.keystore')
                 storePassword 'totalhiit2026'

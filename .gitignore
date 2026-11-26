@@ -3,21 +3,28 @@ node_modules/
 dist/
 dev-dist/
 coverage/
-.tsbuildinfo
-*.tsbuildinfo
+.tsbuildinfo*
+*.tsbuildinfo*
 
-# Entornos y secretos (nunca commitear claves)
+# Entornos y secretos (nunca commitear claves ni certificados)
 .env
 .env.*
 *.local
 *.keystore
 *.jks
+*.pem
+*.key
+key.properties
+android/key.properties
+android/totalhiit-upload.pem
+android/app/totalhiit-release.keystore
 *.apk
 *.aab
 
 # Capacitor / Android (artefactos generados, no el proyecto)
 android/app/build/
 android/.gradle/
+android/.kotlin/
 android/build/
 android/local.properties
 android/.idea/
@@ -32,8 +39,6 @@ ios/DerivedData/
 Thumbs.db
 *.log
 
-.tsbuildinfo*
-
 # wrangler files
 .wrangler
 .dev.vars*
@@ -41,4 +46,3 @@ Thumbs.db
 !.env.example
 
 ~$*
-

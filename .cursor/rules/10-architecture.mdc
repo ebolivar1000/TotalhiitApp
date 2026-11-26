@@ -1,0 +1,16 @@
+---
+description: Restricciones de arquitectura y distribución (APK + PWA)
+globs: *
+alwaysApply: true
+---
+
+# Reglas de Arquitectura — TOTALHIIT App
+
+1. **Distribución Exclusiva APK Directo + PWA:**
+   - Queda totalmente descartada la publicación de `.aab` para Google Play Console.
+   - Todo trabajo móvil debe orientarse a APK directo vía Capacitor y PWA offline.
+2. **Privacidad y Cifrado Zero-Knowledge:**
+   - La persistencia de datos del ciclo menstrual siempre debe usar AES-GCM-256 (`src/lib/seguridad/pin-crypto.ts`).
+   - Los datos íntimos nunca salen del almacenamiento local (Dexie/IndexedDB).
+3. **Determinismo y Tests:**
+   - Las calculadoras metabólicas son deterministas. Tras cambios de lógica, ejecuta `npm test`.

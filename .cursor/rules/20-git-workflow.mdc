@@ -1,0 +1,12 @@
+---
+description: Buenas prácticas de Git y prevención de colisiones entre agentes
+globs: *
+alwaysApply: true
+---
+
+# Reglas de Git y No Destructividad
+
+1. **Verificación Previa:** Comprueba siempre `git status` antes de modificar archivos.
+2. **Respeto a Cambios Externos:** Si encuentras cambios realizados por Antigravity, no los reviertas ni sobrescribas sin analizarlos previamente.
+3. **Protección de Secretos:** Jamás commitees archivos `.env`, `.pem`, `.keystore`, `.jks`, o `key.properties`.
+4. **Commits Claros:** Al completar una tarea, genera commits atómicos y claros respetando la convención conventional commits.

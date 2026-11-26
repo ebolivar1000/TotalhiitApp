@@ -1,0 +1,14 @@
+---
+description: Protocolo multiagente compartido para Cursor y Antigravity
+globs: *
+alwaysApply: true
+---
+
+# Protocolo Multiagente de Inicio de Sesión en Cursor
+
+Antes de sugerir o modificar cualquier archivo en este proyecto:
+
+1. **Lee `docs/ai/HANDOFF.md`:** Verifica qué entorno (Antigravity o Cursor) realizó la última modificación, qué archivos tocó y qué tareas dejó pendientes.
+2. **Lee `AGENTS.md` y `docs/ai/PROJECT_CONTEXT.md`:** Comprende los objetivos de negocio y restricciones duras antes de escribir código.
+3. **Consulta `docs/ai/DEVELOPMENT_STATUS.md` y `docs/ai/TODO.md`:** Alinea tu trabajo con la fase actual.
+4. **Al terminar:** Actualiza siempre `docs/ai/HANDOFF.md` y `docs/ai/TODO.md` para que el siguiente agente pueda continuar sin pérdida de contexto.
