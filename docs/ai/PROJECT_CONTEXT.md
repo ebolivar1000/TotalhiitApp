@@ -7,8 +7,8 @@ Es una aplicación independiente del sitio web público (TOTALHIIT / MiPrimeraAp
 
 ## Canales de Distribución Oficiales (Decisión Clave)
 > ⚠️ **DECISIÓN ARQUITECTÓNICA VIGENTE:**  
-> Se **descarta definitivamente la publicación de paquetes `.aab` en Google Play Console**.  
-> La distribución de la aplicación se realiza exclusivamente a través de dos canales directos:
+> El build `.aab` puede permanecer generado/disponible en el proyecto como tercera versión, pero **no se desplegará en Google Play Console por ahora**.  
+> Los canales de despliegue activos son únicamente:
 > 1. **PWA (Progressive Web App):** Instalable en web, iOS y escritorio vía manifest y service worker con sincronización offline completa.
 > 2. **APK Android Directo:** Compilado mediante Capacitor para distribución y descarga directa (sideloading) sin pasar por Google Play Store.
 
